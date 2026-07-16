@@ -8,8 +8,23 @@ Source: burninater69/steam-deck-routing-for-moonlight — docs/project_notes.md
 |--------|-------|
 | Local IP | `192.168.68.152` |
 | Fallback IP | `192.168.68.246` |
+| MAC address | `34:5A:60:7C:0C:2D` |
 | Username | `Shekt` |
 | SSH command | `ssh Shekt@192.168.68.152` |
+
+## Wake-on-LAN
+
+Wake the PC with `scripts/wake_pc.py`. **Run it from a device on the same local
+network** (Steam Deck, phone, another LAN machine) — a magic packet is a LAN
+broadcast and cannot be sent from a cloud session.
+
+```bash
+python3 scripts/wake_pc.py          # uses MAC 34:5A:60:7C:0C:2D, broadcast 192.168.68.255
+```
+
+For remote (off-LAN) wake, use Tailscale's Wake-on-LAN feature or a router that
+can send the magic packet from inside the LAN. Ensure WoL is enabled in the PC's
+BIOS/UEFI and NIC power settings ("Allow this device to wake the computer").
 
 ## SSH Prerequisites (Windows)
 
